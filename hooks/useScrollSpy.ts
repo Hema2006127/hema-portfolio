@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export function useScrollSpy(sectionIds: string[]) {
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState(sectionIds[0] ?? "");
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -18,7 +18,10 @@ export function useScrollSpy(sectionIds: string[]) {
             setActiveSection(id);
           }
         },
-        { threshold: 0.6 }
+        {
+          rootMargin: "-40% 0px -55% 0px",
+          threshold: 0,
+        }
       );
 
       observer.observe(element);

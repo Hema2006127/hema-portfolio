@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { Github, Linkedin, ArrowRight, ExternalLink } from "lucide-react";
+import { Github, Linkedin, ArrowRight } from "lucide-react";
 import AnimatedAvatar from "@/components/AnimatedAvatar";
 import Link from "next/link";
 
 export default function HomeSection() {
   const [count, setCount] = useState(0);
 
-  // تأثير الـ Parallax للصورة عند حركة الماوس
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const mouseXSpring = useSpring(x);
@@ -47,13 +46,13 @@ export default function HomeSection() {
       onMouseMove={handleMouseMove}
       className="relative min-h-screen flex flex-col justify-center pt-20 px-6 lg:px-20 bg-[#020617] overflow-hidden"
     >
-      {/* 1. Background Dynamic Elements (الإضاءة) */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-blue-600/10 blur-[120px] rounded-full animate-pulse" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-indigo-600/10 blur-[120px] rounded-full animate-pulse delay-700" />
+      {/* Background Glow */}
+      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-teal-500/[0.08] blur-[130px] rounded-full animate-pulse" />
+      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-emerald-500/[0.08] blur-[130px] rounded-full animate-pulse delay-700" />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
-        
-        {/* LEFT SIDE - IMAGE WITH 3D EFFECT */}
+
+        {/* LEFT — IMAGE */}
         <motion.div
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
           initial={{ opacity: 0, scale: 0.8 }}
@@ -61,38 +60,37 @@ export default function HomeSection() {
           transition={{ duration: 1, ease: "easeOut" }}
           className="relative flex justify-center lg:justify-start group"
         >
-          {/* Decorative Rings around Image */}
-          <div className="absolute inset-0 border-2 border-blue-500/10 rounded-full scale-125 animate-[ping_5s_infinite]" />
-          <div className="absolute inset-0 border border-indigo-500/20 rounded-full scale-110" />
-          
+          <div className="absolute inset-0 border-2 border-teal-500/10 rounded-full scale-125 animate-[ping_5s_infinite]" />
+          <div className="absolute inset-0 border border-emerald-500/15 rounded-full scale-110" />
           <div className="relative z-10" style={{ transform: "translateZ(50px)" }}>
             <AnimatedAvatar />
           </div>
         </motion.div>
 
-        {/* RIGHT SIDE - TEXT CONTENT */}
+        {/* RIGHT — TEXT */}
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
           {/* Badge */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/5 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-widest uppercase mb-6"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/5 border border-teal-500/20 text-teal-400 text-xs font-bold tracking-widest uppercase mb-6"
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
             </span>
             Available for Freelance
           </motion.div>
 
-          <h1 className="text-6xl md:text-8xl font-black text-white tracking-tighter mb-4 leading-none">
-            Ibrahim <br /> 
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-500 to-sky-400">
-              Mohamed<span className="text-blue-500">.</span>
+          {/* Name */}
+          <h1 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-4 leading-tight">
+            Ibrahim <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-400">
+              Mohamed<span className="text-teal-400">.</span>
             </span>
           </h1>
 
@@ -103,66 +101,68 @@ export default function HomeSection() {
               wrapper="h2"
               speed={50}
               repeat={Infinity}
-              className="text-xl md:text-2xl text-slate-400 font-medium font-mono"
+              className="text-lg md:text-xl text-slate-400 font-medium font-mono"
             />
           </div>
 
-          <p className="text-slate-400 text-lg mb-10 max-w-xl leading-relaxed">
-            Crafting high-performance <span className="text-white">mobile applications</span> and digital 
+          <p className="text-slate-400 text-base mb-10 max-w-xl leading-relaxed">
+            Crafting high-performance{" "}
+            <span className="text-white">mobile applications</span> and digital
             experiences with a focus on clean architecture and user-centric design.
           </p>
 
-         {/* Action Buttons */}
-<div className="flex flex-wrap gap-5 mb-12">
-  {/* زر Hire Me Now - يوجه لصفحة التواصل أو يفتح الإيميل */}
-  <Link href="#contact" scroll={true}>
-    <motion.button 
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="group relative px-8 py-4 bg-blue-600 text-white rounded-2xl font-bold flex items-center gap-2 overflow-hidden shadow-[0_0_20px_rgba(37,99,235,0.3)]"
-    >
-      <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-      <span>Hire Me Now</span>
-      <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-    </motion.button>
-  </Link>
-
-  {/* زر View Projects - يوجه لقسم المشاريع */}
-  <Link href="#projects" scroll={true}>
-    <motion.button 
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="px-8 py-4 border border-slate-800 hover:border-slate-600 text-slate-200 rounded-2xl font-bold transition-all backdrop-blur-sm"
-    >
-      View Projects
-    </motion.button>
-  </Link>
-</div>
-
-          {/* Social Links with Tooltip style */}
-          <div className="flex gap-4">
-            {[
-              { icon: Github, link: "https://github.com/Hema2006127", color: "hover:text-white" },
-              { icon: Linkedin, link: "https://www.linkedin.com/...", color: "hover:text-blue-400" }
-            ].map((social, i) => (
-              <a 
-                key={i} 
-                href={social.link} 
-                target="_blank"
-                className={`p-4 rounded-2xl bg-slate-900/50 border border-white/5 text-slate-500 ${social.color} transition-all hover:border-blue-500/30 hover:-translate-y-1`}
+          {/* Buttons */}
+          <div className="flex flex-wrap gap-4 mb-12">
+            <Link href="#contact" scroll={true}>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="group relative px-7 py-3.5 bg-teal-600 text-white rounded-2xl font-bold flex items-center gap-2 overflow-hidden shadow-[0_0_20px_rgba(20,184,166,0.3)]"
               >
-                <social.icon size={22} />
-              </a>
-            ))}
+                <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <span>Hire Me Now</span>
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </motion.button>
+            </Link>
+
+            <Link href="#projects" scroll={true}>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-7 py-3.5 border border-slate-800 hover:border-teal-500/30 text-slate-200 rounded-2xl font-bold transition-all backdrop-blur-sm"
+              >
+                View Projects
+              </motion.button>
+            </Link>
+          </div>
+
+          {/* Social Links */}
+          <div className="flex gap-3">
+            <a
+              href="https://github.com/Hema2006127"
+              target="_blank"
+              rel="noreferrer"
+              className="p-3.5 rounded-2xl bg-slate-900/50 border border-white/5 text-slate-500 hover:text-white transition-all hover:border-teal-500/25 hover:-translate-y-1"
+            >
+              <Github size={20} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/ibrahim-mohamed-702006127/"
+              target="_blank"
+              rel="noreferrer"
+              className="p-3.5 rounded-2xl bg-slate-900/50 border border-white/5 text-slate-500 hover:text-teal-400 transition-all hover:border-teal-500/25 hover:-translate-y-1"
+            >
+              <Linkedin size={20} />
+            </a>
           </div>
         </motion.div>
       </div>
 
-      {/* STATS SECTION - GLASS DESIGN */}
-      <motion.div 
+      {/* STATS */}
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        className="max-w-7xl mx-auto w-full grid grid-cols-2 lg:grid-cols-4 gap-8 mt-24 p-8 rounded-[2.5rem] border border-white/5 bg-slate-900/20 backdrop-blur-md"
+        className="max-w-7xl mx-auto w-full grid grid-cols-2 lg:grid-cols-4 gap-8 mt-24 p-7 rounded-[2.5rem] border border-teal-500/[0.08] bg-slate-900/20 backdrop-blur-md"
       >
         {[
           { label: "Experience", value: "1+" },
@@ -172,7 +172,9 @@ export default function HomeSection() {
         ].map((stat, i) => (
           <div key={i} className="text-center lg:text-left space-y-1">
             <h3 className="text-3xl font-black text-white">{stat.value}</h3>
-            <p className="text-slate-500 text-xs font-bold uppercase tracking-widest">{stat.label}</p>
+            <p className="text-slate-500 text-xs font-bold uppercase tracking-widest">
+              {stat.label}
+            </p>
           </div>
         ))}
       </motion.div>
