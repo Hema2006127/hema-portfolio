@@ -7,7 +7,7 @@ import { GraduationCap } from "lucide-react";
 
 export default function EducationSection() {
   return (
-    <section id="education" className="relative py-32 px-6 bg-[#020617] scroll-mt-20">
+    <section id="education" className="relative py-32 px-6 bg-[#020617] scroll-mt-20 overflow-x-clip">
       <div className="max-w-6xl mx-auto">
         
         {/* Title Section */}
@@ -24,7 +24,7 @@ export default function EducationSection() {
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-black text-white tracking-tighter"
+            className="text-[2.4rem] sm:text-5xl md:text-7xl font-black text-white tracking-tighter"
           >
             LEARNING<span className="text-blue-500">_</span>PATH
           </motion.h2>

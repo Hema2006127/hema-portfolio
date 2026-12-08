@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-     <body className="bg-[#0F172A] text-slate-200 relative">
+     <body className="bg-[#0F172A] text-slate-200 relative overflow-x-clip">
 
   <Background />
   <Navbar />

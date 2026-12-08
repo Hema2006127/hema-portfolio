@@ -6,7 +6,7 @@
 <!--
   Source of public/cv.pdf. ATS-friendly: single column, black & white, no photo, standard headings.
   To regenerate after editing:
-  "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf="public/cv.pdf" "file:///C:/Users/mahmi/Desktop/hema-portfolio/cv/cv.html"
+  "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf="C:/Users/mahmi/Desktop/hema-portfolio/public/cv.pdf" "file:///C:/Users/mahmi/Desktop/hema-portfolio/cv/cv.html"
 -->
 <style>
   @page { size: A4; margin: 11mm 14mm; }
@@ -48,7 +48,7 @@
   <h2>Summary</h2>
   <p>
     AI Engineer and Computer Science student who builds production-ready software end to end. Experienced in
-    computer vision (OpenCV face detection and recognition), graph algorithms on real-world data, and shipping
+    computer vision and deep learning (sign-language recognition, face recognition), graph algorithms on real-world data, and shipping
     Python desktop tools, Flutter mobile apps and full-stack web platforms. DEPI-certified Cross-Platform Mobile
     App Developer focused on clean architecture, tested code and measurable results.
   </p>
@@ -61,16 +61,25 @@
 
   <h2>Technical Skills</h2>
   <div class="skills">
-    <div><b>AI &amp; Algorithms:</b> Computer Vision, Face Recognition, OpenCV (YuNet, SFace), NumPy, Graph Algorithms</div>
-    <div><b>Programming:</b> Python, Dart, JavaScript, SQL</div>
+    <div><b>AI &amp; Algorithms:</b> Deep Learning (PyTorch), Computer Vision, MediaPipe, OpenCV (YuNet, SFace), Face Recognition, NumPy, Graph Algorithms</div>
+    <div><b>Programming:</b> Python, Dart, JavaScript, Java, C++, SQL</div>
     <div><b>Mobile &amp; Desktop:</b> Flutter, Bloc / Provider, PyQt6, Tkinter, PyInstaller, Win32 API</div>
-    <div><b>Web &amp; Backend:</b> React, Next.js, Node.js, Express, REST APIs, JWT Authentication, Tailwind CSS</div>
-    <div><b>Databases &amp; Cloud:</b> Supabase, Firebase, SQLite, Vercel</div>
+    <div><b>Web &amp; Backend:</b> FastAPI, React, Next.js, Node.js, Express, REST APIs, JWT Authentication, Tailwind CSS</div>
+    <div><b>Databases &amp; Cloud:</b> Supabase, Firebase, SQL Server, SQLite, Docker, Railway, Vercel</div>
     <div><b>Tools &amp; Practices:</b> Git, GitHub, pytest, Clean Architecture, SOLID</div>
     <div><b>Languages:</b> Arabic (Native), English (Professional working proficiency)</div>
   </div>
 
   <h2>Projects</h2>
+
+  <div class="entry">
+    <div class="row"><b>Eshara: AI Arabic Sign Language Translator (Graduation Project, Team Lead)</b></div>
+    <div class="tech">Python, PyTorch, MediaPipe, FastAPI, Docker, Railway, Supabase, Flutter</div>
+    <ul>
+      <li>Lead the team and own the AI and backend of a two-way translator: live camera signs to Arabic text, and text or voice to an animated signing avatar.</li>
+      <li>Trained a hand-landmark classifier (126 MediaPipe features) on 30,400+ team-collected samples, reaching 93.3% test accuracy on 31 Arabic letters; deployed it as a Dockerised FastAPI service on Railway.</li>
+    </ul>
+  </div>
 
   <div class="entry">
     <div class="row"><b>AI Face Lock: Real-Time Face Recognition Security</b></div>
@@ -82,7 +91,7 @@
   </div>
 
   <div class="entry">
-    <div class="row"><b>Smart Route Planner: Graduation Project</b></div>
+    <div class="row"><b>Smart Route Planner: Offline Shortest-Path Navigation</b></div>
     <div class="tech">Python, PyQt6, OSMnx, NetworkX, Folium, SQLite, pytest</div>
     <ul>
       <li>Developed an offline route planner on Cairo's real OpenStreetMap road network of 137,454 intersections and 323,009 road segments.</li>
@@ -96,15 +105,6 @@
     <ul>
       <li>Built and deployed a live course platform for engineering students with a protected video player and pdf.js viewer that prevent content downloads and leaks.</li>
       <li>Created admin dashboards with analytics and login logs; secured accounts with JWT and bcrypt.</li>
-    </ul>
-  </div>
-
-  <div class="entry">
-    <div class="row"><b>System Controller: Remote Device Management</b></div>
-    <div class="tech">Python, Win32 API, Wake-on-LAN, Telegram Bot API, Termux</div>
-    <ul>
-      <li>Engineered a three-part system (Windows agent, desktop helper, Android hub) to wake, monitor and fully control a laptop remotely, including the lock screen.</li>
-      <li>Integrated a location-aware Telegram bot and HMAC-authenticated communication between devices.</li>
     </ul>
   </div>
 

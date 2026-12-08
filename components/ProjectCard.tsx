@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Globe, Monitor, Smartphone } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Cpu, Globe, Hammer, Monitor, Smartphone } from "lucide-react";
 import { Project } from "./data/projectsData";
 
-const kindIcon = { desktop: Monitor, web: Globe, mobile: Smartphone };
+const kindIcon = { desktop: Monitor, web: Globe, mobile: Smartphone, embedded: Cpu };
 
 interface ProjectCardProps {
   project: Project;
@@ -14,7 +14,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
   const Icon = kindIcon[project.kind];
-  const isMobile = project.kind === "mobile";
+  const isMobile = project.screens === "phone";
 
   return (
     <motion.article
@@ -25,7 +25,7 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
       transition={{ duration: 0.45, delay: index * 0.05 }}
       onClick={() => onOpen(project)}
       className={`group relative flex flex-col cursor-pointer rounded-[2rem] overflow-hidden bg-slate-900/40 border border-white/5 hover:border-blue-500/40 transition-colors duration-500 ${
-        project.featured ? "lg:col-span-2" : ""
+        project.wide ? "lg:col-span-2" : ""
       }`}
     >
       {/* Image */}
@@ -56,16 +56,27 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent opacity-80" />
 
-        {project.links?.live && !project.featured && (
-          <span className="absolute top-5 left-5 flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/90 text-white text-[10px] font-black uppercase tracking-widest shadow-lg">
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Live
-          </span>
-        )}
-        {project.featured && (
-          <span className="absolute top-5 left-5 px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg">
-            Featured
-          </span>
-        )}
+        <div className="absolute top-5 left-5 right-16 flex flex-wrap items-center gap-2">
+          {project.badge && (
+            <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg">
+              {project.badge}
+            </span>
+          )}
+          {project.links?.live && project.status === "completed" ? (
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/90 text-white text-[10px] font-black uppercase tracking-widest shadow-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Live
+            </span>
+          ) : project.status === "completed" ? (
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-emerald-400/30 text-emerald-300 text-[10px] font-black uppercase tracking-widest shadow-lg">
+              <CheckCircle2 size={12} /> Completed
+            </span>
+          ) : null}
+          {project.status === "in-progress" && (
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-amber-400/30 text-amber-300 text-[10px] font-black uppercase tracking-widest shadow-lg">
+              <Hammer size={12} /> In Development
+            </span>
+          )}
+        </div>
         <span className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/10 flex items-center justify-center text-white opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
           <ArrowUpRight size={18} />
         </span>

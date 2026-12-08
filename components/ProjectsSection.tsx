@@ -2,27 +2,31 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Project, ProjectKind, projectsData } from "./data/projectsData";
+import { ExternalLink } from "lucide-react";
+import { Project, moreDeployments, projectsData } from "./data/projectsData";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 
-const filters: { key: "all" | ProjectKind; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "desktop", label: "Desktop & AI" },
-  { key: "web", label: "Web" },
-  { key: "mobile", label: "Mobile" },
+type FilterKey = "all" | "ai" | "web" | "desktop" | "mobile";
+
+const filters: { key: FilterKey; label: string; match: (p: Project) => boolean }[] = [
+  { key: "all", label: "All", match: () => true },
+  { key: "ai", label: "AI & Vision", match: (p) => !!p.ai },
+  { key: "web", label: "Web", match: (p) => p.kind === "web" },
+  { key: "desktop", label: "Desktop & Systems", match: (p) => p.kind === "desktop" || p.kind === "embedded" },
+  { key: "mobile", label: "Mobile", match: (p) => p.kind === "mobile" },
 ];
 
 export default function ProjectsSection() {
-  const [filter, setFilter] = useState<"all" | ProjectKind>("all");
+  const [filter, setFilter] = useState<FilterKey>("all");
   const [selected, setSelected] = useState<Project | null>(null);
 
-  const visible = filter === "all" ? projectsData : projectsData.filter((p) => p.kind === filter);
-  const count = (key: "all" | ProjectKind) =>
-    key === "all" ? projectsData.length : projectsData.filter((p) => p.kind === key).length;
+  const matcher = (key: FilterKey) => filters.find((f) => f.key === key)!.match;
+  const visible = projectsData.filter(matcher(filter));
+  const count = (key: FilterKey) => projectsData.filter(matcher(key)).length;
 
   return (
-    <section id="projects" className="relative py-32 bg-[#020617] scroll-mt-20">
+    <section id="projects" className="relative py-32 bg-[#020617] scroll-mt-20 overflow-x-clip">
       <div className="absolute top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-blue-600/5 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="relative container mx-auto px-6 max-w-7xl">
@@ -70,13 +74,38 @@ export default function ProjectsSection() {
         </div>
 
         {/* Grid */}
-        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:grid-flow-dense">
           <AnimatePresence mode="popLayout">
             {visible.map((project, i) => (
               <ProjectCard key={project.id} project={project} index={i} onOpen={setSelected} />
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* Smaller deployments */}
+        {filter === "all" && (
+          <div className="mt-14">
+            <h3 className="text-center text-xs font-black uppercase tracking-[0.25em] text-slate-500 mb-6">
+              More live deployments
+            </h3>
+            <div className="flex flex-wrap justify-center gap-3">
+              {moreDeployments.map((d) => (
+                <a
+                  key={d.url}
+                  href={d.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900/40 border border-white/5 hover:border-blue-500/40 transition-colors"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <span className="text-sm font-bold text-white">{d.title}</span>
+                  <span className="text-xs text-slate-500">{d.description}</span>
+                  <ExternalLink size={14} className="text-slate-500 group-hover:text-blue-400 transition-colors" />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>

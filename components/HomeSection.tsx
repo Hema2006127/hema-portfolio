@@ -21,8 +21,8 @@ import {
 } from "lucide-react";
 
 const stats = [
-  { icon: FolderGit2, value: 7, suffix: "+", label: "Projects Shipped" },
-  { icon: BrainCircuit, value: 2, suffix: "", label: "AI & Algorithm Projects" },
+  { icon: FolderGit2, value: 20, suffix: "+", label: "Projects Built" },
+  { icon: BrainCircuit, value: 93, suffix: "%", label: "Sign-AI Accuracy" },
   { icon: Award, value: 3, suffix: "", label: "Certificates" },
   { icon: Layers, value: 4, suffix: "", label: "Tech Domains" },
 ];

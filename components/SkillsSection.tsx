@@ -41,7 +41,7 @@ export default function SkillsSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-6xl font-black text-white tracking-tighter leading-tight"
+            className="text-[2.6rem] sm:text-5xl md:text-6xl font-black text-white tracking-tighter leading-tight"
           >
             SKILLS <span className="text-slate-800">&</span> <br /> 
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400">

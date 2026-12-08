@@ -14,7 +14,7 @@ export const educationData: Education[] = [
     logo: "/eelu.jpg",
     duration: "2020 — Present",
     description:
-      "Specializing in Software Engineering, with strong foundations in algorithms, data structures and computer systems. Graduation project: Smart Route Planner, offline route finding on Cairo's real road network.",
+      "Specializing in Software Engineering, with strong foundations in algorithms, data structures and computer systems. Graduation project: Eshara, an AI Arabic sign-language translator, where I lead the team and build the AI and backend.",
     isCompleted: false,
   },
   {
@@ -23,7 +23,7 @@ export const educationData: Education[] = [
     logo: "/depi.jpg",
     duration: "Nov 2025 — Jul 2026",
     description:
-      "Ministry-sponsored software development track focused on building production-ready cross-platform mobile apps with Flutter. Certificate of Achievement.",
+      "Ministry-sponsored software development track focused on building production-ready cross-platform mobile apps with Flutter. Graduation project: Eshara (Team Lead). Certificate of Achievement.",
     isCompleted: true,
   },
   {

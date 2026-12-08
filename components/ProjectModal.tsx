@@ -8,7 +8,7 @@ import { Project } from "./data/projectsData";
 export default function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const [active, setActive] = useState(0);
   const images = project.gallery;
-  const isMobile = project.kind === "mobile";
+  const isMobile = project.screens === "phone";
 
   const prev = () => setActive((i) => (i - 1 + images.length) % images.length);
   const next = () => setActive((i) => (i + 1) % images.length);
@@ -54,7 +54,7 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
           <X size={18} />
         </button>
 
-        <div className="grid lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           {/* Gallery */}
           <div className="p-6 md:p-8 lg:border-r border-white/5 bg-[#070d19]">
             <div
@@ -107,7 +107,18 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
           {/* Details */}
           <div className="p-6 md:p-10 flex flex-col gap-7">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-blue-400">{project.category}</span>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-blue-400">{project.category}</span>
+                <span
+                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${
+                    project.status === "completed"
+                      ? "text-emerald-300 border-emerald-400/30 bg-emerald-500/10"
+                      : "text-amber-300 border-amber-400/30 bg-amber-500/10"
+                  }`}
+                >
+                  {project.status === "completed" ? "Completed" : "In Development"}
+                </span>
+              </div>
               <h3 className="mt-2 text-3xl md:text-4xl font-black text-white tracking-tight pr-10">{project.title}</h3>
               <p className="mt-2 text-slate-400">{project.tagline}</p>
             </div>
@@ -154,7 +165,7 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
               </div>
             </div>
 
-            {(project.links?.live || project.links?.repo) && (
+            {(project.links?.live || project.links?.repo || project.links?.more) && (
               <div className="flex flex-wrap gap-3 pt-2">
                 {project.links.live && (
                   <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors">
@@ -166,6 +177,11 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
                     Source Code <Github size={16} />
                   </a>
                 )}
+                {project.links.more?.map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 py-3 rounded-xl border border-white/10 hover:border-blue-500/40 text-slate-200 font-bold text-sm transition-colors">
+                    {l.label} <ExternalLink size={14} />
+                  </a>
+                ))}
               </div>
             )}
           </div>
