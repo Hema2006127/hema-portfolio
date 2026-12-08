@@ -20,6 +20,30 @@ export const servicesData: Service[] = [
     icon: "mobile", // ✅ شغال (موجود في الماب)
   },
   {
+    id: "desktop-automation",
+    title: "Desktop Apps, Automation & AI",
+    description: "Python tools that automate real workflows, from desktop apps to computer vision.",
+    features: [
+      "Windows Desktop Apps (PyQt6 / Tkinter)",
+      "Computer Vision with OpenCV",
+      "Bots & Remote-Control Systems",
+      "Packaging & Auto-Updates (.exe)",
+    ],
+    icon: "development",
+  },
+  {
+    id: "web-development",
+    title: "Full-Stack Web Development",
+    description: "Fast, secure web platforms with modern React front-ends and Node.js APIs.",
+    features: [
+      "React / Next.js Front-Ends",
+      "Node.js & Express APIs",
+      "Auth, Dashboards & Analytics",
+      "Deployment on Vercel",
+    ],
+    icon: "web",
+  },
+  {
     id: "app-architecture",
     title: "App Architecture & System Design",
     description: "Designing clean, maintainable, and scalable application structures for long-term growth.",
@@ -54,29 +78,5 @@ export const servicesData: Service[] = [
       "UX Optimization",
     ],
     icon: "ui", // ✅ شغال (موجود في الماب باسم ui و ui-ux)
-  },
-  {
-    id: "code-review",
-    title: "Code Review & Optimization",
-    description: "Improving code quality, performance, and architecture through detailed analysis.",
-    features: [
-      "Code Refactoring",
-      "Performance Profiling",
-      "Architecture Review",
-      "Best Practices Implementation",
-    ],
-    icon: "review", // ✅ شغال
-  },
-  {
-    id: "consulting",
-    title: "Technical Consulting",
-    description: "Providing guidance on technology choices, system structure, and scalable solutions.",
-    features: [
-      "Technology Stack Selection",
-      "System Planning",
-      "Scalability Strategy",
-      "Project Roadmapping",
-    ],
-    icon: "consulting", // ✅ شغال
   },
 ];

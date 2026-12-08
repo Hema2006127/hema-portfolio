@@ -10,46 +10,55 @@ export type SkillCategory = {
 
 export const skillsData: SkillCategory[] = [
   {
-    category: "Core Development",
+    category: "Mobile Development",
     skills: [
       { name: "Flutter", level: 90 },
       { name: "Dart", level: 85 },
-      { name: "Responsive UI", level: 85 },
-      { name: "Animations", level: 80 },
+      { name: "State Management (Bloc / Provider)", level: 80 },
+      { name: "Responsive UI & Animations", level: 85 },
     ],
   },
   {
-    category: "Architecture & Patterns",
+    category: "Python, Desktop & AI",
     skills: [
-      { name: "Clean Architecture", level: 85 },
-      { name: "SOLID Principles", level: 80 },
-      { name: "MVVM", level: 75 },
-      { name: "Repository Pattern", level: 80 },
+      { name: "Python", level: 88 },
+      { name: "PyQt6 / Tkinter", level: 82 },
+      { name: "OpenCV & Computer Vision", level: 72 },
+      { name: "Automation & Win32 API", level: 78 },
     ],
   },
   {
-    category: "Backend & APIs",
+    category: "Web & Backend",
     skills: [
-      { name: "Firebase", level: 85 },
-      { name: "REST APIs", level: 90 },
-      { name: "Dio", level: 85 },
-      { name: "JSON Handling", level: 85 },
+      { name: "React / Next.js", level: 78 },
+      { name: "Node.js & Express", level: 75 },
+      { name: "REST APIs", level: 88 },
+      { name: "Tailwind CSS", level: 80 },
     ],
   },
   {
-    category: "Tools & Workflow",
+    category: "Data & Cloud",
     skills: [
+      { name: "Firebase", level: 82 },
+      { name: "Supabase", level: 78 },
+      { name: "SQLite / SQL", level: 78 },
+      { name: "Vercel Deployment", level: 75 },
+    ],
+  },
+  {
+    category: "CS Foundations & Tools",
+    skills: [
+      { name: "Algorithms & Data Structures", level: 85 },
+      { name: "Clean Architecture & SOLID", level: 82 },
       { name: "Git & GitHub", level: 85 },
-      { name: "VS Code", level: 90 },
-      { name: "Postman", level: 80 },
-      { name: "Figma", level: 70 },
+      { name: "Testing (pytest)", level: 72 },
     ],
   },
   {
     category: "Soft Skills",
     skills: [
       { name: "Problem Solving", level: 90 },
-      { name: "Communication", level: 80 },
+      { name: "Business English", level: 82 },
       { name: "Teamwork", level: 85 },
       { name: "Time Management", level: 80 },
     ],

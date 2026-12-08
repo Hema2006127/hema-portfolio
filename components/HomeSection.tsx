@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { Github, Linkedin, ArrowRight } from "lucide-react";
+import { Github, Linkedin, ArrowRight, Download } from "lucide-react";
 import AnimatedAvatar from "@/components/AnimatedAvatar";
 import Link from "next/link";
 
@@ -25,7 +25,7 @@ export default function HomeSection() {
 
   useEffect(() => {
     let start = 0;
-    const end = 100;
+    const end = 7;
     const duration = 2000;
     const increment = end / (duration / 16);
     const counter = setInterval(() => {
@@ -97,7 +97,7 @@ export default function HomeSection() {
           <div className="flex items-center gap-3 mb-8">
             <div className="h-px w-8 bg-slate-700" />
             <TypeAnimation
-              sequence={["Flutter Developer", 2000, "Web Architect", 2000, "System Designer", 2000]}
+              sequence={["Flutter Developer", 2000, "Python Developer", 2000, "Full-Stack Builder", 2000]}
               wrapper="h2"
               speed={50}
               repeat={Infinity}
@@ -106,9 +106,10 @@ export default function HomeSection() {
           </div>
 
           <p className="text-slate-400 text-base mb-10 max-w-xl leading-relaxed">
-            Crafting high-performance{" "}
-            <span className="text-white">mobile applications</span> and digital
-            experiences with a focus on clean architecture and user-centric design.
+            I build <span className="text-white">Flutter mobile apps</span>,{" "}
+            <span className="text-white">Python desktop &amp; AI tools</span> and{" "}
+            <span className="text-white">full-stack web platforms</span>: real products that solve real
+            problems, built on clean architecture.
           </p>
 
           {/* Buttons */}
@@ -124,6 +125,16 @@ export default function HomeSection() {
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </motion.button>
             </Link>
+
+            <a href="/cv.pdf" download="Ibrahim-Mohamed-CV.pdf">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-2 px-7 py-3.5 border border-teal-500/30 hover:border-teal-400 text-teal-300 rounded-2xl font-bold transition-all backdrop-blur-sm"
+              >
+                <Download size={16} /> Download CV
+              </motion.span>
+            </a>
 
             <Link href="#projects" scroll={true}>
               <motion.button
@@ -165,10 +176,10 @@ export default function HomeSection() {
         className="max-w-7xl mx-auto w-full grid grid-cols-2 lg:grid-cols-4 gap-8 mt-24 p-7 rounded-[2.5rem] border border-teal-500/[0.08] bg-slate-900/20 backdrop-blur-md"
       >
         {[
-          { label: "Experience", value: "1+" },
-          { label: "Projects", value: "3+" },
-          { label: "Stack", value: "Flutter/Web" },
-          { label: "Satisfaction", value: `${count}%` },
+          { label: "Projects Shipped", value: `${count}+` },
+          { label: "Certificates", value: "3" },
+          { label: "Platforms · Mobile, Desktop, Web", value: "3" },
+          { label: "Graduation Project", value: "Smart Route" },
         ].map((stat, i) => (
           <div key={i} className="text-center lg:text-left space-y-1">
             <h3 className="text-3xl font-black text-white">{stat.value}</h3>

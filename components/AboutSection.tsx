@@ -71,9 +71,12 @@ export default function AboutSection() {
               className="text-2xl md:text-4xl font-light leading-[1.4] text-slate-400 text-balance"
             >
               I’m <span className="text-white font-medium border-b-2 border-blue-500/20">Ibrahim Mohamed</span>, 
-              a digital craftsman specializing in <span className="text-slate-200">Flutter ecosystems</span>. 
-              I don't just write functions; I engineer <span className="text-blue-400 italic">experiences</span> 
-              rooted in clean architecture and uncompromised performance.
+              a Computer Science student and software developer who turns everyday problems into{" "}
+              <span className="text-slate-200">working products</span>, from{" "}
+              <span className="text-slate-200">Flutter apps</span> to{" "}
+              <span className="text-slate-200">Python &amp; AI tools</span> and web platforms. I don&apos;t just
+              write functions; I engineer <span className="text-blue-400 italic">experiences</span> rooted in
+              clean architecture and real performance.
             </motion.p>
             
             {/* علامة اقتباس جمالية ضخمة في الخلفية */}

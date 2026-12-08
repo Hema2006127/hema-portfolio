@@ -60,8 +60,8 @@ export default function EducationSection() {
 
             <div className="relative z-10 mt-12 space-y-6">
               <div>
-                <span className="block text-4xl font-black text-white tracking-tighter">4.0</span>
-                <span className="text-[10px] uppercase font-bold text-blue-400 tracking-widest">Knowledge Index</span>
+                <span className="block text-4xl font-black text-white tracking-tighter">3</span>
+                <span className="text-[10px] uppercase font-bold text-blue-400 tracking-widest">Professional Certificates</span>
               </div>
               <div className="h-px bg-white/10 w-full" />
               <p className="text-xs text-slate-500 uppercase font-bold tracking-[0.2em]">Always evolving, always building.</p>

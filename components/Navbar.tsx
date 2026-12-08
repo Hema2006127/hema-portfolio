@@ -3,17 +3,18 @@
 import { useState, useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 
 export default function Navbar() {
   const sections = [
     "home",
     "about",
+    "projects",
     "skills",
     "education",
+    "certificates",
     "services",
-    "projects",
-    "testimonials",
     "contact"
   ];
 
@@ -89,6 +90,14 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
+
+          <a
+            href="/cv.pdf"
+            download="Ibrahim-Mohamed-CV.pdf"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/30 text-teal-300 text-[10px] font-bold uppercase tracking-[0.15em] hover:bg-teal-500 hover:text-white transition-colors"
+          >
+            <Download size={12} /> CV
+          </a>
         </nav>
       </div>
     </header>

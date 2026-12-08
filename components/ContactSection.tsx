@@ -58,7 +58,7 @@ const ContactSection = () => {
     { 
       icon: <Phone className="w-5 h-5" />, 
       label: "Call Me or WhatsApp", 
-      value: "+20 201286643570", 
+      value: "+20 128 664 3570", 
       href: "tel:+201286643570" 
     },
   ];
