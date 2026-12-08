@@ -4,162 +4,116 @@
 <meta charset="utf-8">
 <title>Ibrahim Mohamed - CV</title>
 <!--
-  Source of public/cv.pdf. To regenerate after editing:
+  Source of public/cv.pdf. ATS-friendly: single column, black & white, no photo, standard headings.
+  To regenerate after editing:
   "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf="public/cv.pdf" "file:///C:/Users/mahmi/Desktop/hema-portfolio/cv/cv.html"
 -->
 <style>
-  @page { size: A4; margin: 0; }
+  @page { size: A4; margin: 11mm 14mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 210mm; }
-  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #1e293b; font-size: 9.4pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 66mm 1fr; overflow: hidden; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #000; font-size: 10.2pt; line-height: 1.27; }
+  a { color: #000; text-decoration: none; }
 
-  /* Sidebar */
-  aside { background: #0f172a; color: #cbd5e1; padding: 11mm 7mm 10mm 8mm; }
-  .photo { width: 34mm; height: 34mm; border-radius: 50%; object-fit: cover; border: 1.2mm solid #14b8a6; display: block; margin: 0 auto 6mm; }
-  aside h2 { font-size: 8.4pt; letter-spacing: .18em; text-transform: uppercase; color: #5eead4; margin: 6mm 0 2.6mm; padding-bottom: 1.4mm; border-bottom: .3mm solid #1e3a4a; }
-  aside h2:first-of-type { margin-top: 0; }
-  .contact div { display: flex; gap: 2.2mm; align-items: baseline; margin-bottom: 1.9mm; font-size: 8.5pt; word-break: break-all; }
-  .contact b { color: #5eead4; font-weight: 700; min-width: 3.5mm; font-size: 8pt; }
-  .contact a { color: #e2e8f0; text-decoration: none; }
-  .skill-group { margin-bottom: 2.8mm; }
-  .skill-group h3 { font-size: 8.4pt; color: #f1f5f9; font-weight: 700; margin-bottom: 1.2mm; }
-  .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; }
-  .tags span { font-size: 7.6pt; padding: .5mm 2mm; border-radius: 2mm; background: #1e293b; color: #cbd5e1; }
-  .cert { margin-bottom: 2.8mm; }
-  .cert strong { display: block; color: #f1f5f9; font-size: 8.5pt; line-height: 1.3; }
-  .cert span { font-size: 7.8pt; color: #94a3b8; }
-  .lang div { display: flex; justify-content: space-between; font-size: 8.5pt; margin-bottom: 1.2mm; }
-  .lang em { font-style: normal; color: #94a3b8; }
+  header { text-align: center; margin-bottom: 3mm; }
+  h1 { font-size: 21pt; font-weight: 700; letter-spacing: .02em; }
+  .title { font-size: 11.5pt; font-weight: 700; margin-top: .6mm; }
+  .contact { font-size: 9.3pt; margin-top: 1.2mm; }
+  .contact span + span::before { content: "  |  "; white-space: pre; }
 
-  /* Main */
-  main { padding: 10mm 10mm 8mm 9mm; }
-  header h1 { font-size: 25pt; line-height: 1.05; color: #0f172a; font-weight: 800; letter-spacing: -.02em; }
-  header h1 span { color: #0d9488; }
-  header .role { font-size: 11pt; color: #0d9488; font-weight: 600; margin-top: 1.6mm; }
-  .summary { margin-top: 3.6mm; color: #334155; }
-  main h2 { font-size: 9.4pt; letter-spacing: .18em; text-transform: uppercase; color: #0f172a; margin: 4.2mm 0 2.2mm; display: flex; align-items: center; gap: 2.5mm; }
-  main h2::after { content: ""; flex: 1; height: .35mm; background: #ccfbf1; }
-  .item { margin-bottom: 2.7mm; break-inside: avoid; }
-  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  .item-head h3 { font-size: 10.2pt; color: #0f172a; font-weight: 700; }
-  .item-head h3 small { font-weight: 500; color: #64748b; font-size: 8.4pt; }
-  .item-head time, .item-head a { font-size: 8pt; color: #0d9488; font-weight: 600; white-space: nowrap; text-decoration: none; }
-  .stack { font-size: 8pt; color: #0d9488; font-weight: 600; margin: .4mm 0 1mm; }
-  ul { padding-left: 4mm; }
-  li { margin-bottom: .55mm; color: #334155; }
-  li::marker { color: #14b8a6; }
-  .meta { color: #64748b; font-size: 8.6pt; }
+  h2 { font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+       border-bottom: .3mm solid #000; padding-bottom: .5mm; margin: 3.4mm 0 1.5mm; }
+  p { text-align: justify; }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .row b { font-size: 10.8pt; }
+  .row .right { white-space: nowrap; font-size: 10pt; }
+  .tech { font-style: italic; font-size: 9.8pt; margin: .3mm 0 .6mm; }
+  .entry { margin-bottom: 1.8mm; break-inside: avoid; }
+  ul { padding-left: 5mm; }
+  li { margin-bottom: .5mm; }
+
+  .skills div { margin-bottom: .7mm; }
+  .skills b { font-weight: 700; }
 </style>
 </head>
 <body>
-<div class="page">
-  <aside>
-    <img class="photo" src="photo.jpg" alt="Ibrahim Mohamed">
-
-    <h2>Contact</h2>
+  <header>
+    <h1>IBRAHIM MOHAMED</h1>
+    <div class="title">AI Engineer | Software Developer (Python · Flutter · Full-Stack)</div>
     <div class="contact">
-      <div><b>@</b><a href="mailto:mahmiho631@gmail.com">mahmiho631@gmail.com</a></div>
-      <div><b>☎</b><a href="tel:+201286643570">+20 128 664 3570</a></div>
-      <div><b>in</b><a href="https://www.linkedin.com/in/ibrahim-mohamed-702006127/">in/ibrahim-mohamed-702006127</a></div>
-      <div><b>gh</b><a href="https://github.com/Hema2006127">Hema2006127</a></div>
-      <div><b>⌖</b><span>Egypt</span></div>
+      <span><a href="tel:+201286643570">+20 128 664 3570</a></span><span><a href="mailto:mahmiho631@gmail.com">mahmiho631@gmail.com</a></span><span><a href="https://www.linkedin.com/in/ibrahim-mohamed-702006127/">linkedin.com/in/ibrahim-mohamed-702006127</a></span><span><a href="https://github.com/Hema2006127">github.com/Hema2006127</a></span>
     </div>
+  </header>
 
-    <h2>Skills</h2>
-    <div class="skill-group"><h3>Mobile</h3><div class="tags"><span>Flutter</span><span>Dart</span><span>Bloc / Provider</span><span>Firebase</span><span>REST APIs</span></div></div>
-    <div class="skill-group"><h3>Python &amp; Desktop</h3><div class="tags"><span>Python</span><span>PyQt6</span><span>Tkinter</span><span>OpenCV</span><span>NumPy</span><span>Win32 API</span><span>PyInstaller</span></div></div>
-    <div class="skill-group"><h3>Web &amp; Backend</h3><div class="tags"><span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>JWT Auth</span></div></div>
-    <div class="skill-group"><h3>Data &amp; Cloud</h3><div class="tags"><span>Supabase</span><span>SQLite / SQL</span><span>Firebase</span><span>Vercel</span></div></div>
-    <div class="skill-group"><h3>Foundations</h3><div class="tags"><span>Algorithms &amp; DS</span><span>Graph Search</span><span>Clean Architecture</span><span>SOLID</span><span>Git &amp; GitHub</span><span>pytest</span></div></div>
+  <h2>Summary</h2>
+  <p>
+    AI Engineer and Computer Science student who builds production-ready software end to end. Experienced in
+    computer vision (OpenCV face detection and recognition), graph algorithms on real-world data, and shipping
+    Python desktop tools, Flutter mobile apps and full-stack web platforms. DEPI-certified Cross-Platform Mobile
+    App Developer focused on clean architecture, tested code and measurable results.
+  </p>
 
-    <h2>Certificates</h2>
-    <div class="cert"><strong>Cross-Platform Mobile App Developer</strong><span>DEPI · MCIT Egypt · Nov 2025 – Jul 2026</span></div>
-    <div class="cert"><strong>Business English Track (Round 4)</strong><span>DEPI · SYE English Community · Nov 2025 – Jul 2026</span></div>
-    <div class="cert"><strong>Mobile App Development (Flutter)</strong><span>Information Technology Institute (ITI) · 2024</span></div>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><b>B.Sc. in Computer Science</b><span class="right">2020 – Present</span></div>
+    <div>Egyptian E-Learning University (EELU)</div>
+  </div>
 
-    <h2>Languages</h2>
-    <div class="lang">
-      <div>Arabic <em>Native</em></div>
-      <div>English <em>Professional</em></div>
-    </div>
-  </aside>
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div><b>AI &amp; Algorithms:</b> Computer Vision, Face Recognition, OpenCV (YuNet, SFace), NumPy, Graph Algorithms</div>
+    <div><b>Programming:</b> Python, Dart, JavaScript, SQL</div>
+    <div><b>Mobile &amp; Desktop:</b> Flutter, Bloc / Provider, PyQt6, Tkinter, PyInstaller, Win32 API</div>
+    <div><b>Web &amp; Backend:</b> React, Next.js, Node.js, Express, REST APIs, JWT Authentication, Tailwind CSS</div>
+    <div><b>Databases &amp; Cloud:</b> Supabase, Firebase, SQLite, Vercel</div>
+    <div><b>Tools &amp; Practices:</b> Git, GitHub, pytest, Clean Architecture, SOLID</div>
+    <div><b>Languages:</b> Arabic (Native), English (Professional working proficiency)</div>
+  </div>
 
-  <main>
-    <header>
-      <h1>Ibrahim <span>Mohamed</span></h1>
-      <div class="role">Software Developer · Flutter · Python · Full-Stack Web</div>
-      <p class="summary">
-        Computer Science student and DEPI-certified Cross-Platform Mobile App Developer who builds complete,
-        working products: Flutter mobile apps, Python desktop and computer-vision tools, and full-stack web
-        platforms. Comfortable owning a project end to end, from algorithms and architecture to UI, packaging
-        and deployment, and writing tested, maintainable code.
-      </p>
-    </header>
+  <h2>Projects</h2>
 
-    <h2>Projects</h2>
+  <div class="entry">
+    <div class="row"><b>AI Face Lock: Real-Time Face Recognition Security</b></div>
+    <div class="tech">Python, OpenCV DNN (YuNet, SFace), NumPy, Tkinter, Win32 API</div>
+    <ul>
+      <li>Built a background service that verifies the user's face through the webcam and automatically locks Windows when an unknown person or no one is detected.</li>
+      <li>Implemented face detection and embedding matching (cosine similarity) with multi-user enrolment, frame-quality checks, intruder snapshots and context-aware rules that pause locking during rendering or coding.</li>
+    </ul>
+  </div>
 
-    <div class="item">
-      <div class="item-head"><h3>Smart Route Planner <small>· Graduation Project</small></h3><time>Desktop · Python</time></div>
-      <div class="stack">Python · PyQt6 · OSMnx · NetworkX · Folium · SQLite · pytest</div>
-      <ul>
-        <li>Offline route finder on Cairo's real OpenStreetMap road network (137K intersections, 323K road segments).</li>
-        <li>Implemented 6 graph-search algorithms by hand (Dijkstra, A*, Bidirectional, Bellman-Ford, Greedy, BFS) with side-by-side benchmarks and animated search visualisation.</li>
-        <li>Multi-stop route optimisation, road-closure re-routing, Arabic voice turn-by-turn directions, PDF/GPX export; covered by 131 automated tests.</li>
-      </ul>
-    </div>
+  <div class="entry">
+    <div class="row"><b>Smart Route Planner: Graduation Project</b></div>
+    <div class="tech">Python, PyQt6, OSMnx, NetworkX, Folium, SQLite, pytest</div>
+    <ul>
+      <li>Developed an offline route planner on Cairo's real OpenStreetMap road network of 137,454 intersections and 323,009 road segments.</li>
+      <li>Implemented 6 shortest-path algorithms from scratch (Dijkstra, A*, Bidirectional Dijkstra, Bellman-Ford, Greedy Best-First, BFS) and benchmarked them with live search visualisation; validated by 131 automated tests.</li>
+    </ul>
+  </div>
 
-    <div class="item">
-      <div class="item-head"><h3>Zapola Learning Platform</h3><a href="https://zapola-acd.vercel.app/">zapola-acd.vercel.app</a></div>
-      <div class="stack">React · Vite · Node.js · Express · Supabase · JWT · Vercel</div>
-      <ul>
-        <li>Live e-learning platform for engineering courses with a protected video player and pdf.js document viewer to prevent content leaks.</li>
-        <li>Built admin/editor dashboards with analytics and login logs, JWT + bcrypt authentication, Google Drive browsing and Telegram notifications.</li>
-      </ul>
-    </div>
+  <div class="entry">
+    <div class="row"><b>Zapola: Protected E-Learning Platform</b><span class="right"><a href="https://zapola-acd.vercel.app/">zapola-acd.vercel.app</a></span></div>
+    <div class="tech">React, Vite, Node.js, Express, Supabase, JWT, Vercel</div>
+    <ul>
+      <li>Built and deployed a live course platform for engineering students with a protected video player and pdf.js viewer that prevent content downloads and leaks.</li>
+      <li>Created admin dashboards with analytics and login logs; secured accounts with JWT and bcrypt.</li>
+    </ul>
+  </div>
 
-    <div class="item">
-      <div class="item-head"><h3>System Controller</h3><time>Python · IoT</time></div>
-      <div class="stack">Python · Win32 API · Wake-on-LAN · Termux · Telegram Bot API</div>
-      <ul>
-        <li>Remote-control system for a Windows laptop: Wake-on-LAN, live screen and input control (including the lock screen), file and process management.</li>
-        <li>Always-on Android tablet hub with a password-protected web panel and a location-aware Telegram bot; HMAC-secured agent communication.</li>
-      </ul>
-    </div>
+  <div class="entry">
+    <div class="row"><b>System Controller: Remote Device Management</b></div>
+    <div class="tech">Python, Win32 API, Wake-on-LAN, Telegram Bot API, Termux</div>
+    <ul>
+      <li>Engineered a three-part system (Windows agent, desktop helper, Android hub) to wake, monitor and fully control a laptop remotely, including the lock screen.</li>
+      <li>Integrated a location-aware Telegram bot and HMAC-authenticated communication between devices.</li>
+    </ul>
+  </div>
 
-    <div class="item">
-      <div class="item-head"><h3>AI Face Lock</h3><time>Computer Vision</time></div>
-      <div class="stack">Python · OpenCV (YuNet, SFace) · NumPy · Tkinter</div>
-      <ul>
-        <li>Background service that verifies the user's face via webcam and locks Windows for strangers, saving intruder snapshots.</li>
-        <li>Multi-user enrolment, blur/distance quality checks and smart rules that skip locking during rendering, uploads or active coding.</li>
-      </ul>
-    </div>
+  <h2>Certifications</h2>
+  <div class="entry">
+    <div class="row"><span><b>Cross-Platform Mobile App Developer</b>, Digital Egypt Pioneers Initiative (DEPI), MCIT</span><span class="right">Nov 2025 – Jul 2026</span></div>
+    <div class="row"><span><b>Business English Track</b>, Digital Egypt Pioneers Initiative (DEPI)</span><span class="right">Nov 2025 – Jul 2026</span></div>
+    <div class="row"><span><b>Mobile App Development (Flutter)</b>, Information Technology Institute (ITI)</span><span class="right">2024</span></div>
+  </div>
 
-    <div class="item">
-      <div class="item-head"><h3>Order Tracker</h3><time>Desktop · Productivity</time></div>
-      <div class="stack">Python · Tkinter · Supabase · SQLite · RSA · PyInstaller</div>
-      <ul>
-        <li>Windows app for a freelance video editor tracking orders, daily habits, study plans and exams, with a live desktop widget.</li>
-        <li>Cloud sync via Supabase, local SQLite storage and a self-updater that verifies RSA-signed releases.</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>Flutter Apps: Quiz App &amp; Kabar News</h3><time>Mobile</time></div>
-      <div class="stack">Flutter · Dart · REST APIs · NewsAPI · Google Sign-In</div>
-      <ul>
-        <li>Timed multi-language programming quiz with a question navigator, results and answer review.</li>
-        <li>News app with onboarding, authentication, categories, search, bookmarks and user profiles.</li>
-      </ul>
-    </div>
-
-    <h2>Education</h2>
-    <div class="item">
-      <div class="item-head"><h3>B.Sc. Computer Science</h3><time>2020 – Present</time></div>
-      <div class="meta">Egyptian E-Learning University (EELU) · Software Engineering focus</div>
-    </div>
-  </main>
-</div>
 </body>
 </html>

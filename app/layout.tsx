@@ -16,13 +16,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ibrahim Mohamed | Software Developer: Flutter, Python & Web",
+  title: "Ibrahim Mohamed | AI Engineer & Software Developer",
   description:
-    "Portfolio of Ibrahim Mohamed, a software developer building Flutter mobile apps, Python desktop & AI tools and full-stack web platforms. DEPI-certified Cross-Platform Mobile App Developer.",
-  keywords: ["Ibrahim Mohamed", "Flutter Developer", "Python Developer", "Software Developer", "Portfolio", "Egypt"],
+    "Portfolio of Ibrahim Mohamed, an AI Engineer and software developer building computer-vision systems, Python tools, Flutter mobile apps and full-stack web platforms.",
+  keywords: ["Ibrahim Mohamed", "AI Engineer", "Computer Vision", "Flutter Developer", "Python Developer", "Software Developer", "Portfolio", "Egypt"],
   openGraph: {
-    title: "Ibrahim Mohamed | Software Developer",
-    description: "Flutter mobile apps, Python desktop & AI tools, and full-stack web platforms.",
+    title: "Ibrahim Mohamed | AI Engineer & Software Developer",
+    description: "AI & computer-vision systems, Flutter mobile apps, Python tools and full-stack web platforms.",
     images: ["/projects/route-compare.jpg"],
     type: "website",
   },
