@@ -209,6 +209,7 @@ export const projectsData: Project[] = [
     category: "E-commerce · Client Project",
     kind: "web",
     status: "completed",
+    wide: true,
     cover: "/projects/fusion-cover.jpg",
     gallery: [
       "/projects/fusion-cover.jpg",
@@ -360,42 +361,6 @@ export const projectsData: Project[] = [
     links: { live: "https://graduation-project-team-track.vercel.app/" },
   },
   {
-    id: "wedding-invitations",
-    title: "Digital Wedding Invitations",
-    tagline: "Animated, bilingual wedding invitation websites with countdown and RSVP.",
-    category: "Web · Client Projects",
-    kind: "web",
-    status: "completed",
-    cover: "/projects/wedding-cover.jpg",
-    gallery: [
-      "/projects/wedding-cover.jpg",
-      "/projects/wedding-platinum.jpg",
-      "/projects/wedding-story.jpg",
-      "/projects/wedding-luxe.jpg",
-      "/projects/wedding-arabic.jpg",
-      "/projects/wedding-envelope.jpg",
-    ],
-    idea:
-      "Couples want an invitation guests remember, not a forwarded image. I build one-page invitation sites that open like an envelope, then walk guests through the couple's story, gallery, schedule and venue, with a live countdown and RSVP. The editorial version comes in Gold, Platinum and Diamond packages.",
-    features: [
-      "Opening envelope / gate animation with background music",
-      "Live countdown to the wedding day",
-      "Love-story timeline, photo gallery and event schedule",
-      "Venue map, RSVP form and guest wishes",
-      "WhatsApp contact button and Arabic / English versions",
-      "Fully responsive, designed mobile-first for sharing on WhatsApp",
-    ],
-    tags: ["HTML", "CSS", "JavaScript", "Animations", "Vercel"],
-    links: {
-      live: "https://platinvation.vercel.app/",
-      more: [
-        { label: "Luxury Edition", url: "https://fristpost-three.vercel.app/" },
-        { label: "Arabic Edition", url: "https://3progect.vercel.app/" },
-        { label: "Lars & Samira", url: "https://offwhit-wjop.vercel.app/" },
-      ],
-    },
-  },
-  {
     id: "youssef-portfolio",
     title: "Cinematic Film Editor Portfolio",
     tagline: "Luxury bilingual portfolio for a wedding film editor, with a built-in CMS.",
@@ -529,5 +494,4 @@ export const projectsData: Project[] = [
 export const moreDeployments: { title: string; description: string; url: string }[] = [
   { title: "Frame & Aisle", description: "Wedding video studio manager", url: "https://copiolat-tracking-editor-mqtj.vercel.app/" },
   { title: "DuoTrack", description: "Gym progress tracker", url: "https://tracking-gym-silk.vercel.app/" },
-  { title: "Ahmed Tarek Portfolio", description: "Developer portfolio for a client", url: "https://ahmed-portfolio-nine-lime.vercel.app/" },
 ];
